@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Astrology Insights</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+      color: white;
+      text-align: center;
+    }
+    header {
+      padding: 20px;
+      font-size: 2em;
+      font-weight: bold;
+    }
+    .container {
+      padding: 20px;
+    }
+    select, button {
+      padding: 10px;
+      margin: 10px;
+      border-radius: 10px;
+      border: none;
+    }
+    button {
+      background: #ff9800;
+      color: white;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 1.2em;
+      background: rgba(255,255,255,0.1);
+      padding: 15px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>🔮 Astrology Insights</header>  <div class="container">
+    <h2>Select Your Zodiac Sign</h2>
+    <select id="zodiac">
+      <option value="aries">Aries</option>
+      <option value="taurus">Taurus</option>
+      <option value="gemini">Gemini</option>
+      <option value="cancer">Cancer</option>
+      <option value="leo">Leo</option>
+      <option value="virgo">Virgo</option>
+      <option value="libra">Libra</option>
+      <option value="scorpio">Scorpio</option>
+      <option value="sagittarius">Sagittarius</option>
+      <option value="capricorn">Capricorn</option>
+      <option value="aquarius">Aquarius</option>
+      <option value="pisces">Pisces</option>
+    </select>
+    <br />
+    <button onclick="getHoroscope()">Get Horoscope</button><div class="result" id="result"></div>
+
+  </div>  <script>
+    const horoscopes = {
+      aries: "Today is a great day to take initiative and start something new.",
+      taurus: "Patience will reward you today. Focus on stability.",
+      gemini: "Communication is key. Reach out to someone important.",
+      cancer: "Emotions may run high. Take time to relax and reflect.",
+      leo: "Your confidence shines today. Use it wisely.",
+      virgo: "Details matter. Stay organized and focused.",
+      libra: "Seek balance in your relationships and decisions.",
+      scorpio: "Trust your instincts. They will guide you correctly.",
+      sagittarius: "Adventure awaits. Be open to new experiences.",
+      capricorn: "Hard work pays off. Stay disciplined.",
+      aquarius: "Innovation is your strength today. Think differently.",
+      pisces: "Creativity flows through you. Express yourself freely."
+    };
+
+    function getHoroscope() {
+      const sign = document.getElementById("zodiac").value;
+      const result = document.getElementById("result");
+      result.innerHTML = `<strong>${sign.toUpperCase()}</strong><br>${horoscopes[sign]}`;
+    }
+  </script></body>
+</html>
